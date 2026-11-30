@@ -1,0 +1,182 @@
+<title>Rifty Rick Feature Roadmap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c0:#0d0b17; --c1:#1e1838; --c2:#2c2457; --c3:#453a7c; --c4:#8c82b8; --c5:#f3ead2;
+  --c6:#ffb627; --c7:#ff6b2c; --c8:#ff3e6c; --c9:#41e3ff; --c10:#2b7bff; --c11:#5df07c; --c12:#ffe14d; --c13:#7a4521;
+  --pix:"Press Start 2P",ui-monospace,Menlo,monospace; --body:"VT323",ui-monospace,Menlo,monospace;
+  --px:4px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--c0)}
+body{margin:0;background-color:var(--c0);color:var(--c5);font:21px/1.2 var(--body);
+  background-image:linear-gradient(var(--c1) 2px,transparent 2px),linear-gradient(90deg,var(--c1) 2px,transparent 2px);background-size:32px 32px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:20px}
+.frame{background:var(--c1);border:var(--px) solid var(--c0);
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.1),6px 6px 0 var(--c0);
+  clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+.hero{padding:22px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--c2)}
+.hero canvas{width:160px;height:60px;image-rendering:pixelated;max-width:100%}
+h1{font:20px/1.4 var(--pix);margin:0 0 8px;text-shadow:4px 4px 0 var(--c0);text-wrap:balance}
+h1 span{color:var(--c6)}
+.hero p{margin:0;color:var(--c4);max-width:65ch}
+.counts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.count{background:var(--c0);padding:4px 10px;font-size:19px}
+.count b{font:12px var(--pix);color:var(--c12);margin-right:6px;font-weight:normal}
+h2{font:11px/1.4 var(--pix);color:var(--c9);margin:0 0 12px;text-transform:uppercase;letter-spacing:.5px}
+.strip{padding:16px}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.phase{background:var(--c0);padding:10px 12px;border-bottom:8px solid var(--c3);min-width:0}
+.phase.now{border-bottom-color:var(--c6)}
+.phase.done{border-bottom-color:var(--c11)}
+.phase .lbl{font:9px/1.5 var(--pix);color:var(--c4)}
+.phase .nm{font:11px/1.5 var(--pix);margin:6px 0}
+.bar{height:12px;background:var(--c2);margin-top:8px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--c11);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filters span{color:var(--c4)}
+button{font:10px/1.4 var(--pix);color:var(--c5);background:var(--c3);border:4px solid var(--c0);padding:9px 12px;cursor:pointer;text-transform:uppercase}
+button:hover{background:var(--c4);color:var(--c0)}
+button[aria-pressed="true"]{background:var(--c6);color:var(--c0)}
+button:focus-visible{outline:4px solid var(--c9);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.card{padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.card.done{background:#17302a}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.id{font:10px var(--pix);color:var(--c9)}
+.card h3{font:12px/1.5 var(--pix);margin:0;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:17px;padding:0 8px;background:var(--c0);color:var(--c4)}
+.chip.high{color:var(--c8)} .chip.medium{color:var(--c12)} .chip.low{color:var(--c4)}
+.chip.st-done{background:var(--c11);color:var(--c0)} .chip.st-planned{color:var(--c5)} .chip.st-next{background:var(--c6);color:var(--c0)}
+.desc{margin:0}
+.deps{font-size:18px;color:var(--c4);margin:0}
+.mock{background:var(--c0);padding:10px;font-size:17px;min-height:96px;overflow:hidden;display:grid;gap:6px;align-content:start}
+.mock .t{font:8px/1.5 var(--pix);color:var(--c4)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.px{display:inline-block;width:14px;height:14px;background:var(--c3)}
+.g{background:var(--c11)} .o{background:var(--c6)} .r{background:var(--c8)} .b{background:var(--c10)} .c{background:var(--c9)} .w{background:var(--c5)} .k{background:var(--c13)}
+.btn{font:7px var(--pix);background:var(--c3);padding:5px 7px;color:var(--c5)}
+.btn.o{background:var(--c6);color:var(--c0)}
+.str{height:3px;background:var(--c5);opacity:.7;position:relative}
+.neck{background:var(--c13);padding:6px 4px;display:grid;gap:7px;position:relative}
+.neck .dot{position:absolute;width:14px;height:14px}
+.legend{color:var(--c4);font-size:18px;margin:0}
+footer{color:var(--c4);font-size:18px;text-align:center}
+@media (max-width:760px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.blink{animation:bl .7s steps(1) infinite}@keyframes bl{50%{opacity:.25}}}
+</style>
+
+<div class="wrap">
+  <header class="frame hero">
+    <canvas id="sprite" width="128" height="48" aria-hidden="true"></canvas>
+    <div>
+      <h1>Rifty <span>Rick</span> Feature Roadmap</h1>
+      <p>The plan for growing Rifty Rick from a note visualizer into a practice companion. Polish and project health come first, then new practice features, then the RPG mode and Rick, your companion.</p>
+      <div class="counts" id="counts"></div>
+    </div>
+  </header>
+
+  <section class="frame strip" aria-labelledby="phH">
+    <h2 id="phH">Phases</h2>
+    <div class="phases" id="phases"></div>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filter stories">
+    <span>Show:</span>
+    <button id="f-all" data-f="all" aria-pressed="true">All</button>
+    <button id="f-new" data-f="new" aria-pressed="false">New features</button>
+    <button id="f-health" data-f="health" aria-pressed="false">Project health</button>
+    <button id="f-high" data-f="high" aria-pressed="false">High priority</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+  <p class="legend">Each card's picture is a rough sketch of the feature, not a final design.</p>
+  <footer>Source: aidlc-docs/plans/feature_roadmap_plan.md · updated 2026-11-30</footer>
+</div>
+
+<script>
+const PHASES=[
+  {n:1,name:"Polish",state:"now",label:"Next"},
+  {n:2,name:"Project health",state:"now",label:"In progress"},
+  {n:3,name:"Core features",state:"later",label:"Later"},
+  {n:4,name:"Larger features",state:"later",label:"Later"}
+];
+const neck=(dots)=>'<div class="neck">'+'<div class="str"></div>'.repeat(6)+dots.map(([x,y,c,cls])=>'<span class="dot '+c+' '+(cls||'')+'" style="left:'+x+'%;top:'+(4+y*10)+'px"></span>').join('')+'</div>';
+const S=[
+ {id:"US-14",t:"Real-amp check and tuning of defaults",p:1,pri:"high",st:"next",kind:"polish",
+  d:"Record short clips through the Mustang LT25, measure how often notes and chords are named right, and tune the thresholds so detection is accurate on your real guitar.",
+  dep:"Needs a few recordings from you.",
+  m:'<div class="t">ACCURACY REPORT</div><div class="row">Open strings <span class="px g"></span><span class="px g"></span><span class="px g"></span><span class="px g"></span><span class="px g"></span><span class="px o"></span> 92%</div><div class="row">Open chords <span class="px g"></span><span class="px g"></span><span class="px g"></span><span class="px g"></span><span class="px o"></span><span class="px r"></span> 81%</div>'},
+ {id:"US-15",t:"Latency calibration by tapping along",p:1,pri:"medium",st:"planned",kind:"polish",
+  d:"Press Calibrate, play along to 8 clicks, and Rifty Rick measures your setup's delay so \"on time\" really means on time.",dep:"Builds on the Rhythm tab.",
+  m:'<div class="t">CALIBRATE</div><div class="row"><span class="px c"></span><span class="px c"></span><span class="px c"></span><span class="px c"></span><span class="px w blink"></span><span class="px"></span><span class="px"></span><span class="px"></span></div><div class="row">Click 5 of 8 · avg +38 ms</div><div class="row"><span class="btn o">CALIBRATE</span></div>'},
+ {id:"US-16",t:"Reference pitch and alternate tunings",p:1,pri:"medium",st:"planned",kind:"polish",
+  d:"Choose standard, drop D, half-step down or open G, and set A4 between 430 and 450 Hz. The tuner and fretboard follow.",dep:"None.",
+  m:'<div class="t">TUNING</div><div class="row"><span class="btn">STANDARD</span><span class="btn o">DROP D</span><span class="btn">½ DOWN</span></div><div class="row">6th string: D2 · A4 = 440 Hz</div>'},
+ {id:"US-25",t:"Split the app into separate files",p:2,pri:"high",st:"done",kind:"health",
+  d:"The single page is now index.html, css/style.css and twelve scripts in js/, one per area, with no build step and identical detection results.",dep:"Done.",
+  m:'<div class="t">REPO</div><div>index.html</div><div>css/style.css</div><div>js/ audio · analysis · fretboard · music · practice · rhythm · sfx …</div>'},
+ {id:"US-26",t:"Go launcher",p:2,pri:"high",st:"done",kind:"health",
+  d:"A small Go server replaces Python: it picks a free port, serves only to this Mac, hides the .git folder and opens Dia. Python stays as a fallback.",dep:"Done.",
+  m:'<div class="t">TERMINAL</div><div style="color:var(--c11)">$ go run ./cmd/rifty</div><div>Rifty Rick is running at http://localhost:8000/</div>'},
+ {id:"US-17",t:"Automated detection tests",p:2,pri:"high",st:"planned",kind:"health",
+  d:"Go tests generate guitar-like audio, play it into Chromium's fake microphone and check that every note, chord and strum is detected.",dep:"Uses US-14 recordings as extra test clips.",
+  m:'<div class="t">GO TEST</div><div style="color:var(--c11)">ok  notes 8/8</div><div style="color:var(--c11)">ok  chords 6/6</div><div style="color:var(--c11)">ok  strums 8/8</div>'},
+ {id:"US-18",t:"Continuous integration on GitHub",p:2,pri:"medium",st:"planned",kind:"health",
+  d:"Every push runs gofmt, go vet, the tests and the no-comments check, so a broken change shows up before you play.",dep:"Needs US-17.",
+  m:'<div class="t">CHECKS</div><div class="row"><span class="px g"></span> gofmt</div><div class="row"><span class="px g"></span> go test</div><div class="row"><span class="px g"></span> no comments</div>'},
+ {id:"US-19",t:"Host on GitHub Pages",p:2,pri:"high",st:"planned",kind:"health",
+  d:"Open Rifty Rick from a web address over HTTPS, with no launcher or Terminal. The URL is public, but your playing never leaves your Mac.",dep:"The repo going public (in progress).",
+  m:'<div class="t">BROWSER</div><div class="row">https://whitegunrose.github.io/rifty-rick</div><div class="row"><span class="btn o">START LISTENING</span></div>'},
+ {id:"US-20",t:"Chord library and chord-change drill",p:3,pri:"high",st:"planned",kind:"new",
+  d:"Pixel chord diagrams for the common open chords, and a drill that counts how many clean G to C changes you make in a minute.",dep:"Needs accurate chords from US-14.",
+  m:'<div class="t">CHANGE DRILL · 0:42</div><div class="row"><span class="btn o">G</span> → <span class="btn">C</span> · 23 changes</div>'+neck([[22,0,"c"],[40,4,"c"],[22,5,"b"]])},
+ {id:"US-21",t:"Scale shapes and play-along check",p:3,pri:"medium",st:"planned",kind:"new",
+  d:"Show the minor pentatonic and major scale shapes in any key. Notes you play light green when they're in the scale and red when they're not.",dep:"Reuses the fretboard.",
+  m:'<div class="t">A MINOR PENTATONIC</div>'+neck([[45,0,"g"],[60,0,"g"],[45,2,"g"],[60,3,"r","blink"],[45,4,"g"],[60,5,"g"]])},
+ {id:"US-22",t:"Practice log and progress",p:3,pri:"medium",st:"planned",kind:"new",
+  d:"Each session's minutes, drill scores and timing are saved on your Mac, with daily streaks and trends on a progress screen.",dep:"None.",
+  m:'<div class="t">THIS WEEK · 4 DAY STREAK</div><div class="row" style="align-items:flex-end;height:44px"><span class="px g" style="height:20px"></span><span class="px g" style="height:32px"></span><span class="px g" style="height:12px"></span><span class="px" style="height:4px"></span><span class="px g" style="height:40px"></span><span class="px g" style="height:28px"></span><span class="px" style="height:4px"></span></div>'},
+ {id:"US-23",t:"Riff practice with scrolling tab",p:4,pri:"medium",st:"planned",kind:"new",
+  d:"Short riffs scroll by as tab at your tempo, and each note is marked hit or missed, starting with a set of original beginner riffs.",dep:"Needs US-15 timing.",
+  m:'<div class="t">RIFF 1 · 80 BPM</div><div>e|-----------0-----|</div><div>B|-------1-------1-|</div><div style="color:var(--c11)">G|---0-2-----2-----|</div>'},
+ {id:"US-24",t:"RPG practice mode inspired by Riff Shack",p:4,pri:"low",st:"planned",kind:"new",
+  d:"Practice earns XP and finishes quests that unlock new drills and riffs, using art and characters from your Riff Shack game.",dep:"Needs US-20 to US-23 for quest content.",
+  m:'<div class="t">QUEST · THE OPEN CHORDS</div><div class="row">XP <span class="px o"></span><span class="px o"></span><span class="px o"></span><span class="px o"></span><span class="px"></span><span class="px"></span> LV 3</div><div class="row"><span class="px g"></span> Play G clean ×5 <span class="px"></span> Change G→C ×20</div>'},
+ {id:"US-27",t:"Rick, the companion",p:4,pri:"low",st:"planned",kind:"new",
+  d:"An original pixel character named Rick who greets you, gives tips and cheers your streaks. Rick can be quieted any time.",dep:"Rick's look and personality, designed with you.",
+  m:'<div class="t">RICK</div><div class="row"><canvas class="rick" width="48" height="48" style="width:48px;height:48px;image-rendering:pixelated"></canvas><span class="btn" style="font-size:8px;line-height:1.6">NICE! 5 IN A ROW.<br>TRY FRET 7 NEXT.</span></div>'}
+];
+const ST={done:"Done",next:"Next up",planned:"Planned"};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
+function render(f){
+  const g=document.getElementById("grid");
+  const list=S.filter(s=>f==="all"||(f==="new"&&s.kind==="new")||(f==="health"&&s.kind==="health")||(f==="high"&&s.pri==="high"));
+  g.innerHTML=list.map(s=>'<article class="frame card '+(s.st==="done"?"done":"")+'"><div class="top"><span class="id">'+s.id+'</span><span class="chip">Phase '+s.p+'</span></div><h3>'+esc(s.t)+'</h3><div class="chips"><span class="chip st-'+s.st+'">'+ST[s.st]+'</span><span class="chip '+s.pri+'">'+s.pri[0].toUpperCase()+s.pri.slice(1)+' priority</span><span class="chip">'+(s.kind==="health"?"Project health":s.kind==="new"?"New feature":"Polish")+'</span></div><p class="desc">'+esc(s.d)+'</p><div class="mock" aria-hidden="true">'+s.m+'</div><p class="deps">Depends on: '+esc(s.dep)+'</p></article>').join("");
+  document.querySelectorAll("canvas.rick").forEach(drawRick);
+}
+function drawRick(cv){
+  const R=["....kkkk....","...kooook...","..kooooook..","..kwkoowk...","..kooooook..","...kooook...","....kbbk....","...kbbbbk...","..kbbbbbbk..","...kbbbbk...","...kk..kk...","............"];
+  const C={k:"#0d0b17",o:"#ffb627",w:"#f3ead2",b:"#2b7bff"};const x=cv.getContext("2d");
+  R.forEach((r,y)=>[...r].forEach((ch,i)=>{if(C[ch]){x.fillStyle=C[ch];x.fillRect(i*4,y*4,4,4);}}));
+}
+function phases(){
+  document.getElementById("phases").innerHTML=PHASES.map(p=>{const st=S.filter(s=>s.p===p.n),d=st.filter(s=>s.st==="done").length;
+    const cls=d===st.length?"done":p.state;
+    return '<div class="phase '+cls+'"><div class="lbl">PHASE '+p.n+' · '+(d===st.length?"DONE":p.label.toUpperCase())+'</div><div class="nm">'+p.name+'</div><div>'+d+' of '+st.length+' done</div><div class="bar"><i style="width:'+(st.length?d/st.length*100:0)+'%"></i></div></div>';}).join("");
+  const done=S.filter(s=>s.st==="done").length;
+  document.getElementById("counts").innerHTML='<span class="count"><b>'+S.length+'</b>stories</span><span class="count"><b>'+done+'</b>done</span><span class="count"><b>'+(S.length-done)+'</b>to go</span><span class="count"><b>13</b>MVP stories shipped</span>';
+}
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render(b.dataset.f);
+}));
+(function(){const SP=["........................kkkk....","..kkkk.................khhhhk...",".kbbbbk...............khhqhk....",".kbbbbbk.............khhhhk.....","..kbbbbbkkkkkkkkkkkkkhhqhk......","..kbwwbbsnsnsfnsnsfnsnsfhhk.....","..kbwwbbsnsnsfnsnsfnsnsfhk......","..kbbbbbkkkkkkkkkkkkkkkkk.......",".kbbobbbbk......................","kbbbbbbbbk......................","kbbbbbbbbk......................",".kkkkkkkk......................."];
+const C={k:"#0d0b17",b:"#ff6b2c",w:"#f3ead2",o:"#ffb627",s:"#c7c9d9",n:"#7a4521",f:"#ffe14d",h:"#55301a",q:"#c7c9d9"};const x=document.getElementById("sprite").getContext("2d");
+SP.forEach((r,y)=>[...r].forEach((ch,i)=>{if(C[ch]){x.fillStyle=C[ch];x.fillRect(i*4,y*4,4,4);}}));})();
+phases();render("all");
+</script>

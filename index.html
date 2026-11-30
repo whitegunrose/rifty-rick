@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rifty Rick</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><canvas id="sprite" width="128" height="48" aria-hidden="true"></canvas><h1 id="appName">Rifty <span>Rick</span></h1></div>
+  <button id="startBtn" class="primary" data-sfx="own">Start listening</button>
+  <div class="ctrl"><label for="deviceSel">Input</label><select id="deviceSel"><option value="">Click “Start listening” first</option></select><button id="refreshBtn" title="Look for inputs again (after plugging in the amp)">Refresh inputs</button></div>
+  <div class="ctrl"><label>Level</label><div class="meter" title="Input level. The white mark is the noise gate."><i id="meterFill"></i><b id="meterGate"></b></div></div>
+  <div class="ctrl"><label for="gate">Gate</label><input id="gate" type="range" min="-80" max="-20" value="-55" title="Ignore sound quieter than this (dBFS)"><span id="gateTxt" class="muted" style="font-size:13px">-55 dB</span></div>
+  <div class="ctrl"><label for="modeSel">Show</label><select id="modeSel"><option value="note">Single notes</option><option value="chord">Chords</option></select></div>
+  <button id="muteBtn" data-sfx="own" title="Chiptune sound effects">SFX: ON</button>
+  <button id="crtBtn" title="Old-TV scanlines">CRT</button>
+  <span id="status">Not listening</span>
+</header>
+
+<main>
+  <div id="banner" class="banner" style="display:none"></div>
+
+  <div class="top">
+    <div class="card">
+      <h2>Note</h2>
+      <div class="big"><div id="noteName" class="dim">–</div><div id="noteOct"></div></div>
+      <div class="cents"><i id="centsBar"></i></div>
+      <div id="centsTxt">Play a single note</div>
+      <div id="noteFreq"></div>
+      <div id="posTxt" class="muted"></div>
+    </div>
+    <div class="card">
+      <h2>Chord <span style="text-transform:none;letter-spacing:0">(experimental)</span></h2>
+      <div id="chordName" class="dim">–</div>
+      <div id="chordConf">Set “Show” to Chords to turn this on</div>
+      <div class="chroma" id="chroma"></div>
+      <div class="chromaL" id="chromaL"></div>
+    </div>
+    <div class="card">
+      <h2>Recently played</h2>
+      <div id="history"></div>
+    </div>
+  </div>
+
+  <div class="fbwrap">
+    <svg id="fretboard" viewBox="0 0 1400 300" aria-label="Guitar fretboard"></svg>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>Most likely spot</span>
+      <span><i style="background:var(--c7)"></i>Same note, other spots</span>
+      <span><i style="background:var(--accent2)"></i>Chord tones (Chords mode)</span>
+      <span><i style="background:transparent;border-color:var(--good)"></i>Practice target (blinking)</span>
+      <span>Top line = thinnest string (high E), like tab.</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="tuner" class="active">Tuner</button>
+    <button data-tab="rhythm">Rhythm</button>
+    <button data-tab="practice">Practice</button>
+    <button data-tab="help">Help</button>
+  </div>
+
+  <section class="tabpanel active" id="tab-tuner">
+    <div class="tunerGrid">
+      <div>
+        <div class="leds" id="leds"></div>
+        <div class="ledL"><span>◀ flat</span><span>in tune</span><span>sharp ▶</span></div>
+        <div id="tunerNote">–</div>
+        <div id="tunerInfo">Pluck one open string</div>
+      </div>
+      <div>
+        <p class="muted" style="margin-top:0">Standard tuning, thickest to thinnest. A box turns green once that string has been within 5 cents (they stay green until you reload).</p>
+        <div class="strings" id="tunerStrings"></div>
+        <p class="muted">Tip: tune <b>up</b> to the note. If you're sharp, go a little below and come back up, so the string holds its tuning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="tab-rhythm">
+    <div class="row">
+      <div class="ctrl"><label for="bpm">Tempo</label><input id="bpm" type="number" min="30" max="240" value="70" style="width:80px"><span class="muted">BPM</span></div>
+      <div class="ctrl"><label for="beats">Beats per bar</label><input id="beats" type="number" min="1" max="12" value="4" style="width:64px"></div>
+      <button id="metroBtn">Start metronome</button>
+      <div class="ctrl"><label for="latency">Latency fix</label><input id="latency" type="range" min="-100" max="250" value="0"><span id="latencyTxt" class="muted" style="font-size:13px">auto</span></div>
+      <button id="clearHits">Clear</button>
+    </div>
+    <canvas id="timeline" width="1400" height="140"></canvas>
+    <div class="row" style="margin-top:12px">
+      <div class="stat"><span class="muted">Last hit</span><b id="stLast">–</b></div>
+      <div class="stat"><span class="muted">Average</span><b id="stAvg">–</b></div>
+      <div class="stat"><span class="muted">On time (±40 ms)</span><b id="stOn">–</b></div>
+      <div class="stat"><span class="muted">Your tempo</span><b id="stTempo">–</b></div>
+    </div>
+    <p class="muted">Each strum or pick shows up as a dot. With the metronome on, green is on time, yellow is a bit off and red is well off; dots left of a beat line are early. If every hit reads late by about the same amount even when it feels right, move "Latency fix" right until hits centre on the line. Strum direction (up or down) can't be told reliably from the sound, so it isn't shown.</p>
+  </section>
+
+  <section class="tabpanel" id="tab-practice">
+    <div class="row">
+      <button id="practiceBtn">Start note drill</button>
+      <div class="ctrl"><label for="maxFret">Frets up to</label><select id="maxFret"><option value="3">3</option><option value="5" selected>5</option><option value="7">7</option><option value="12">12</option></select></div>
+      <div class="ctrl"><label for="strSel">Strings</label><select id="strSel"><option value="all">All six</option><option value="low">6, 5, 4 (thick)</option><option value="high">3, 2, 1 (thin)</option><option value="6">6th only</option><option value="5">5th only</option><option value="4">4th only</option><option value="3">3rd only</option><option value="2">2nd only</option><option value="1">1st only</option></select></div>
+      <div class="ctrl"><label><input type="checkbox" id="hideName"> Quiz me (hide the note name)</label></div>
+    </div>
+    <div id="practiceTarget">Press “Start note drill”.</div>
+    <p id="practiceInfo" class="muted">The target blinks green on the fretboard. Play it and hold it for a moment.</p>
+    <div class="row">
+      <div class="stat"><span class="muted">Correct</span><b id="pScore">0</b></div>
+      <div class="stat"><span class="muted">Streak</span><b id="pStreak">0</b></div>
+      <div class="stat"><span class="muted">Avg time</span><b id="pTime">–</b></div>
+    </div>
+  </section>
+
+  <section class="tabpanel help" id="tab-help">
+    <h3 style="margin-top:0">Getting set up</h3>
+    <ol>
+      <li>Guitar into the Mustang LT25, and the amp's USB cable into the MacBook. Turn the amp on.</li>
+      <li>Pick a <b>clean</b> amp preset with little or no reverb, delay or distortion. Effects blur the notes and make detection worse.</li>
+      <li>In the <b>rifty-rick</b> folder, double-click <b>Start Rifty Rick.command</b>. A Terminal window opens and the app opens in your browser at <code>http://localhost:8000</code>. Keep that Terminal window open while you play. (The first time, macOS may block it: right-click the file, choose <b>Open</b>, then <b>Open</b> again.)</li>
+      <li>Use a Chromium browser such as <b>Dia</b> or <b>Google Chrome</b>. Click <b>Start listening</b>, then <b>Allow</b> when the browser asks to use the microphone.</li>
+      <li>Choose the amp in the <b>Input</b> menu. Depending on your Mac it's called <b>Mustang LT 25</b> or <b>USB Input</b>. The app tries to pick it automatically.</li>
+      <li>Play a note. The level bar should move. If it barely moves, turn up the guitar's volume knob or move the <b>Gate</b> slider left.</li>
+    </ol>
+    <h3>Inputs your browser can see right now</h3>
+    <ul id="inputList"><li>Click Start listening to see them.</li></ul>
+    <h3>What it can and can't tell</h3>
+    <ol>
+      <li><b>Notes</b> (name, octave, how sharp or flat) are reliable for one note at a time.</li>
+      <li><b>String and fret</b>: the same note exists in several places on the neck, so every matching spot lights up. The bright one is a guess, based on where your hand was recently.</li>
+      <li><b>Chords</b> are recognised from the mix of notes and work best on clean, open-position chords strummed firmly. Switch “Show” to <b>Chords</b> to see chord tones on the neck.</li>
+      <li><b>Timing</b> of each strum is detected. Up or down strum direction is not.</li>
+    </ol>
+    <h3>Troubleshooting</h3>
+    <ol>
+      <li><b>The Input menu only says “Click Start listening first” or shows “name hidden”:</b> your browser hasn't been given access yet. Click Start listening and choose Allow. If no prompt appears, open <b>System Settings → Privacy &amp; Security → Microphone</b>, turn on your browser (<b>Dia</b> or <b>Google Chrome</b>), quit the browser with ⌘Q and reopen it.</li>
+      <li><b>The amp isn't in the list:</b> check it's switched on, unplug and replug the USB cable, wait a few seconds, then click <b>Refresh inputs</b>. Check <b>System Settings → Sound → Input</b> shows it. Plug straight into the Mac rather than through a hub if you can.</li>
+      <li><b>The amp is selected but the level bar doesn't move:</b> turn up the guitar's volume knob, close Discord or any other app using the amp, and make sure the amp's own volume isn't at zero.</li>
+      <li>The browser blocked the microphone: click the icon at the left of the address bar (in Dia, the site controls in the address bar), set Microphone to Allow, then reload.</li>
+      <li><b>Notes jump an octave:</b> play a little harder, closer to the bridge pickup, or use a cleaner preset.</li>
+    </ol>
+    <h3>Starting it without the launcher</h3>
+    <p class="muted" style="margin:4px 0">Dia hides input names on a file opened straight from your disk, so the app runs from a small server on your own Mac at a <code>localhost</code> address. Nothing leaves your computer. If the launcher won't run, do it by hand:</p>
+    <ol>
+      <li>Find the <b>rifty-rick</b> folder (the one with <code>index.html</code> in it).</li>
+      <li>Open the <b>Terminal</b> app (⌘Space, type Terminal) and type <code>cd </code> (with a space), drag that folder onto the Terminal window, press Return, then paste <code>go run ./cmd/rifty</code> and press Return. If Go isn't installed, paste <code>python3 -m http.server 8000</code> instead (if macOS offers to install developer tools, accept, then paste it again).</li>
+      <li>In your browser, go to <code>http://localhost:8000/</code> and click Start listening.</li>
+      <li>Leave the Terminal window open while you play. Close it when you're done.</li>
+    </ol>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/music.js"></script>
+<script src="js/fretboard.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/sprite.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/tuner.js"></script>
+<script src="js/rhythm.js"></script>
+<script src="js/practice.js"></script>
+</body>
+</html>

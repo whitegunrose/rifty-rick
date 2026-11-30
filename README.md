@@ -3,6 +3,8 @@ A Guitar Self-Learning Companion. Inspired by my 2D Top Down Retro RPG: Riff Sha
 
 Rifty Rick listens to your guitar through your amp and shows what you're playing on a 16-bit pixel-art fretboard. It runs in your browser and needs no install.
 
+**Play now:** https://whitegunrose.github.io/rifty-rick/
+
 ## What it does
 - **Note:** names the note you play, its octave, and how sharp or flat it is.
 - **Fretboard (22 frets, standard tuning):** lights up every spot that note can be played. The brightest one is its best guess at where your hand is.
@@ -16,12 +18,12 @@ It can't tell up strums from down strums, and the exact string and fret are a gu
 
 ## Setup (Mac)
 1. Plug the guitar into the Fender Mustang LT25 and the amp's USB cable into the Mac. Pick a **clean** preset.
-2. Double-click **`Start Rifty Rick.command`**. A Terminal window opens, a small Go server starts, and the app opens in your browser at `http://localhost:8000/`. Keep that window open while you play. If Go isn't installed it uses Python instead.
-   - The first time, macOS may block it: right-click the file, choose **Open**, then **Open** again.
+2. Open **https://whitegunrose.github.io/rifty-rick/** in your browser.
+   - Offline, or while changing the code, double-click **`Start Rifty Rick.command`** instead. A Terminal window opens, a small Go server starts, and the app opens at `http://localhost:8000/`. Keep that window open while you play. If Go isn't installed it uses Python. The first time, macOS may block it: right-click the file, choose **Open**, then **Open** again.
 3. Click **Start listening**, then **Allow** microphone access.
 4. Choose **Mustang LT 25** (sometimes shown as **USB Input**) in the **Input** menu. It's usually picked for you.
 
-Use a Chromium browser such as Dia or Chrome. The app must be opened from `localhost` (which the launcher does). Opening `index.html` as a file hides the input names in some browsers.
+Use a Chromium browser such as Dia or Chrome. The app must be opened over `https` (the web address) or from `localhost` (the launcher). Opening `index.html` as a file hides the input names in some browsers. Your audio is processed in the browser and never sent anywhere.
 
 If no permission prompt appears, open **System Settings → Privacy & Security → Microphone** and turn on your browser, then quit and reopen it.
 
@@ -40,6 +42,7 @@ Options: `-port 8001` to start on another port, `-no-open` to skip opening the b
 | `js/` | App scripts, one per area |
 | `cmd/rifty/` | Go local server |
 | `Start Rifty Rick.command` | Double-click launcher |
+| `.github/workflows/pages.yml` | Checks the Go code and publishes the app to GitHub Pages on every push to `main` |
 
 ## Development
 ```sh

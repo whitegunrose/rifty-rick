@@ -13,6 +13,7 @@ Rifty Rick is a browser app for a beginner guitarist. It listens to an Ibanez GI
 | `js/` | 12 classic scripts sharing global scope, in load order: config, music, fretboard, ui, controls, sprite, sfx, audio, analysis, tuner, rhythm, practice |
 | `cmd/rifty/` | Go local server and unit tests |
 | `go.mod` | Go module |
+| `.github/workflows/pages.yml` | Go checks and GitHub Pages deploy |
 | `Start Rifty Rick.command` | macOS launcher (Go, Python fallback) |
 | `README.md`, `CLAUDE.md`, `.gitignore` | Docs, assistant rules, ignored files |
 | `aidlc-docs/` | Planning and documentation (committed) |
@@ -36,7 +37,7 @@ See the Confirmed Decisions table in `plans/feature_roadmap_plan.md`.
 ## Next steps
 1. Owner tests the app with the guitar and the Go launcher, and commits.
 2. Phase 1: US-14 real-amp check (needs short recordings from the owner), then US-15 and US-16.
-3. The owner is making the repo public for GitHub Pages (US-19). Rick's design (US-27) is deferred.
+3. US-19: owner sets Settings → Pages → Source to GitHub Actions and pushes; then verify the live site with the amp. Rick's design (US-27) is deferred.
 
 ## Session rules
 See `../CLAUDE.md`.

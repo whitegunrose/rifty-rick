@@ -50,6 +50,9 @@ Browsers only expose input device names to secure contexts that have been grante
 
 Go is not used inside the browser. It could only run there as WebAssembly, which still needs JavaScript for the DOM and Web Audio, adds a build step and a multi-megabyte download, and would not speed up detection noticeably.
 
+## Hosting
+`.github/workflows/pages.yml` runs on every push to `main` and on demand. Job `check` runs `gofmt`, `go vet` and `go test`; job `deploy` (only if `check` passes) copies `index.html`, `css/` and `js/` into `site/` and publishes it with GitHub's Pages actions to https://whitegunrose.github.io/rifty-rick/. All asset paths are relative, so the app works under the `/rifty-rick/` path. HTTPS makes the page a secure context, so input names are visible as on `localhost`. The repo's Pages source must be set to **GitHub Actions**.
+
 ## Audio input
 - `start()` opens the default input first, which unlocks device labels, then lists inputs and switches to the amp if it is not already selected.
 - `findAmp()` matches labels in priority order: `/mustang/`, then `/lt 25|fender/`, then `/usb/`, preferring real devices over the "default" alias.

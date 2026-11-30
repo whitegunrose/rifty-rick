@@ -36,7 +36,7 @@ The MVP (US-01 to US-13) was built on 2026-11-30 from the owner's first request 
 - [x] US-26 Go launcher — `cmd/rifty` serves the app on `127.0.0.1`, opens Dia, hides dotfiles; unit tests.
 - [ ] US-17 Automated detection tests — Go tests generate synthetic audio and drive Chromium with fake audio input through chromedp.
 - [ ] US-18 Continuous integration on GitHub — Actions workflow for `gofmt`, `go vet`, `go test` and a no-comments check.
-- [ ] US-19 Host on GitHub Pages — HTTPS hosting from the repo, launcher kept for offline use.
+- [ ] US-19 Host on GitHub Pages — workflow built (`.github/workflows/pages.yml`); waiting for the owner to enable Pages and push. Plan: `us19_github_pages_plan.md`.
 
 ### Phase 3 — Core new features
 - [ ] US-20 Chord library and chord-change drill — builds on chord recognition from US-05 and US-14.

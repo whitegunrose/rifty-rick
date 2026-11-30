@@ -55,7 +55,7 @@ async function openInput(deviceId){
   ui.status.textContent="Listening: "+(track.label||"input")+" · "+ctx.sampleRate+" Hz";
   return track;
 }
-function FILE_HINT(){ return location.protocol==="file:" ? " <br>Some browsers, possibly including Dia, don't allow audio on a file opened from your disk. If this keeps happening, use the <b>Start Rifty Rick</b> launcher instead (see the Help tab)." : ""; }
+function FILE_HINT(){ return location.protocol==="file:" ? " <br>Some browsers, possibly including Dia, don't allow audio on a file opened from your disk. If this keeps happening, open <b>https://whitegunrose.github.io/rifty-rick/</b> or use the <b>Start Rifty Rick</b> launcher instead (see the Help tab)." : ""; }
 function explainError(e){
   const sys=/system/i.test(e.message||"");
   if(e.name==="NotAllowedError" && sys) return "<b>macOS is blocking your browser from audio inputs.</b> Open <b>System Settings → Privacy &amp; Security → Microphone</b>, turn on your browser (<b>Dia</b> or <b>Google Chrome</b>), then quit the browser completely (⌘Q), reopen it and open this page again.";
@@ -79,7 +79,7 @@ async function start(){
     const amp=findAmp(devs);
     const curLabel=stream.getAudioTracks()[0].label||"";
     const hidden=devs.length && devs.every(d=>!d.label);
-    if(!amp && AMP_RX.some(rx=>rx.test(curLabel))) showBanner(hidden && location.protocol==="file:" ? "Listening to the amp (<b>"+escapeHtml(curLabel)+"</b>). This browser hides the other input names when the app is opened as a file, so for the full Input menu use the <b>Start Rifty Rick</b> launcher instead (see Help)." : "");
+    if(!amp && AMP_RX.some(rx=>rx.test(curLabel))) showBanner(hidden && location.protocol==="file:" ? "Listening to the amp (<b>"+escapeHtml(curLabel)+"</b>). This browser hides the other input names when the app is opened as a file, so for the full Input menu open <b>https://whitegunrose.github.io/rifty-rick/</b> or use the <b>Start Rifty Rick</b> launcher (see Help)." : "");
     else if(!amp) showBanner("I'm listening to <b>"+escapeHtml(stream.getAudioTracks()[0].label||"the default input")+"</b>, but I couldn't find the amp by name. Pick it from the <b>Input</b> menu at the top (it may be called <b>Mustang LT 25</b> or <b>USB Input</b>). The <b>Help</b> tab lists every input your browser can see.");
     else showBanner("");
     ui.start.textContent="Restart"; ui.start.classList.remove("primary");

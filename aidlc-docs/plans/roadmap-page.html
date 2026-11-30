@@ -52,7 +52,7 @@ button:focus-visible{outline:4px solid var(--c9);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:17px;padding:0 8px;background:var(--c0);color:var(--c4)}
 .chip.high{color:var(--c8)} .chip.medium{color:var(--c12)} .chip.low{color:var(--c4)}
-.chip.st-done{background:var(--c11);color:var(--c0)} .chip.st-planned{color:var(--c5)} .chip.st-next{background:var(--c6);color:var(--c0)}
+.chip.st-wip{background:var(--c9);color:var(--c0)} .chip.st-done{background:var(--c11);color:var(--c0)} .chip.st-planned{color:var(--c5)} .chip.st-next{background:var(--c6);color:var(--c0)}
 .desc{margin:0}
 .deps{font-size:18px;color:var(--c4);margin:0}
 .mock{background:var(--c0);padding:10px;font-size:17px;min-height:96px;overflow:hidden;display:grid;gap:6px;align-content:start}
@@ -130,8 +130,8 @@ const S=[
  {id:"US-18",t:"Continuous integration on GitHub",p:2,pri:"medium",st:"planned",kind:"health",
   d:"Every push runs gofmt, go vet, the tests and the no-comments check, so a broken change shows up before you play.",dep:"Needs US-17.",
   m:'<div class="t">CHECKS</div><div class="row"><span class="px g"></span> gofmt</div><div class="row"><span class="px g"></span> go test</div><div class="row"><span class="px g"></span> no comments</div>'},
- {id:"US-19",t:"Host on GitHub Pages",p:2,pri:"high",st:"planned",kind:"health",
-  d:"Open Rifty Rick from a web address over HTTPS, with no launcher or Terminal. The URL is public, but your playing never leaves your Mac.",dep:"The repo going public (in progress).",
+ {id:"US-19",t:"Host on GitHub Pages",p:2,pri:"high",st:"wip",kind:"health",
+  d:"Open Rifty Rick from a web address over HTTPS, with no launcher or Terminal. The URL is public, but your playing never leaves your Mac.",dep:"Built and tested. Waiting for you to turn on Pages and push.",
   m:'<div class="t">BROWSER</div><div class="row">https://whitegunrose.github.io/rifty-rick</div><div class="row"><span class="btn o">START LISTENING</span></div>'},
  {id:"US-20",t:"Chord library and chord-change drill",p:3,pri:"high",st:"planned",kind:"new",
   d:"Pixel chord diagrams for the common open chords, and a drill that counts how many clean G to C changes you make in a minute.",dep:"Needs accurate chords from US-14.",
@@ -152,7 +152,7 @@ const S=[
   d:"An original pixel character named Rick who greets you, gives tips and cheers your streaks. Rick can be quieted any time.",dep:"Rick's look and personality, designed with you.",
   m:'<div class="t">RICK</div><div class="row"><canvas class="rick" width="48" height="48" style="width:48px;height:48px;image-rendering:pixelated"></canvas><span class="btn" style="font-size:8px;line-height:1.6">NICE! 5 IN A ROW.<br>TRY FRET 7 NEXT.</span></div>'}
 ];
-const ST={done:"Done",next:"Next up",planned:"Planned"};
+const ST={done:"Done",next:"Next up",planned:"Planned",wip:"In progress"};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
 function render(f){
   const g=document.getElementById("grid");

@@ -16,7 +16,7 @@ Approved by the owner on 2026-11-30. Personas are the same as in `mvp_user_stori
 | US-26 | Go launcher | Project health | Setup-Shy User | High | ✅ Done |
 | US-17 | Automated detection tests | Project health | Maintainer | High | Planned |
 | US-18 | Continuous integration on GitHub | Project health | Maintainer | Medium | Planned |
-| US-19 | Host on GitHub Pages | Project health | Setup-Shy User | High | Planned |
+| US-19 | Host on GitHub Pages | Project health | Setup-Shy User | High | In progress |
 | US-20 | Chord library and chord-change drill | Core feature | Beginner Player | High | Planned |
 | US-21 | Scale shapes and play-along check | Core feature | Beginner Player | Medium | Planned |
 | US-22 | Practice log and progress | Core feature | Beginner Player | Medium | Planned |
@@ -81,8 +81,10 @@ Approved by the owner on 2026-11-30. Personas are the same as in `mvp_user_stori
 **As a** Setup-Shy User **I want** to open Rifty Rick from a web address **so that** I don't need the launcher or Terminal.
 
 **Acceptance Criteria**
-- ⬜ The app is published from the repo over HTTPS, where input names are visible.
-- ⬜ The launcher stays as an offline option.
+- ✅ A GitHub Actions workflow checks the Go code and publishes `index.html`, `css/` and `js/` on every push to `main`.
+- ✅ The app works under the `/rifty-rick/` path.
+- ✅ Help and README make the web address the main way in; the launcher stays as an offline option.
+- ⬜ Pages source set to GitHub Actions (owner) and the live site verified with the amp at https://whitegunrose.github.io/rifty-rick/.
 - ⬜ The repo is public (no GitHub Pro), so Pages can publish it; the site URL is public. Audio never leaves the computer.
 
 ### US-20 — Chord library and chord-change drill

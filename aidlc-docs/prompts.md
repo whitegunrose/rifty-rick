@@ -70,3 +70,24 @@ Split the app into `index.html`, `css/style.css` and 12 classic scripts in `js/`
 > I do not have GitHub pro, so I will make my repo public right now and update you when that is done. Don't worry about Rick for now, we can worry about him later
 
 Recorded that the repo will be public so GitHub Pages can publish it (US-19), and that Rick's design (US-27) is deferred. Updated the roadmap plan, stories, roadmap page and session state.
+
+## 14. 2026-11-30 — Pushing safely
+> can you make sure the state of my git status is okay to push?
+
+Checked the repo: the owner's commit held all app and doc files, was authored only by the owner, kept the launcher executable and contained no secrets; five doc edits made after the commit were still unstaged. Gave commands to include them.
+
+## 15. 2026-11-30 — Undoing the commit
+> I just ran a `git reset` to undo that commit you're talking about that I did because I didn't know you were going to make changes as I was committing. so its still good? i dont think that commit should be there anymore
+
+Explained that a plain `git reset` only unstages and the commit was still there, and gave `git reset --soft HEAD~1` commands to fold everything into one commit. Agreed not to touch files meanwhile.
+
+## 16. 2026-11-30 — Repo public
+> https://github.com/whitegunrose/rifty-rick
+> repo is now public
+
+Wrote the US-19 plan (`plans/us19_github_pages_plan.md`): a GitHub Actions workflow that runs the Go checks and publishes only the app files, with the web address as the main way to open the app. Asked for approval.
+
+## 17. 2026-11-30 — US-19 approved
+> Chose "Approve as written" on the decision card asking "Approve the GitHub Pages hosting plan for Rifty Rick?"
+
+Added `.github/workflows/pages.yml`, made the web address the main way in across Help, error messages and README, and tested the built site under `/rifty-rick/` with the detection tests. Updated the plan, stories, roadmap, CLAUDE.md, architecture and session state. The owner needs to set the Pages source to GitHub Actions and push.
